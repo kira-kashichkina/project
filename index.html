@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Собор Парижской Богоматери | История спасения</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Дополнительные стили для красоты -->
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .section-title {
+            font-family: 'Georgia', serif;
+            text-align: center;
+            margin: 3rem 0 2rem;
+            position: relative;
+            color: #2c3e50;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #c0392b;
+            margin: 1rem auto;
+        }
+        h1 {
+            font-family: 'Georgia', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 3rem 0;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .card-img-top {
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid #c0392b;
+            cursor: pointer;
+        }
+        .card-body {
+            padding: 1.5rem;
+        }
+        .card-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #555;
+        }
+        .year-badge {
+            background: #c0392b;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 25px;
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .bonus-block {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 0;
+            margin: 4rem 0 0;
+        }
+        .bonus-block .card {
+            background: white;
+            color: #333;
+        }
+        .final-quote {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0 2rem;
+            margin: 0;
+            text-align: center;
+        }
+        .final-quote p {
+            font-size: 2rem;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .final-quote small {
+            display: block;
+            margin-top: 1rem;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        .comparison-row {
+            margin: 2rem 0;
+        }
+        .clickable-title {
+            cursor: pointer;
+            color: #c0392b;
+            font-weight: bold;
+            font-size: 1.25rem;
+            transition: color 0.2s;
+        }
+        .clickable-title:hover {
+            color: #a02020;
+            text-decoration: underline;
+        }
+        .info-block {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-left: 4px solid #c0392b;
+            border-radius: 0 8px 8px 0;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .student-info {
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 3rem auto;
+            max-width: 600px;
+            border: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Главный заголовок -->
+    <div class="container-fluid p-0">
+        <h1 class="display-4">ОДНА КНИГА, КОТОРАЯ ИЗМЕНИЛА ВСЁ</h1>
+    </div>
+
+    <div class="container">
+        <!-- Блок 1: До Гюго -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="section-title">До романа: 1820-е годы</h2>
+            </div>
+
+            <!-- Карточка с картинкой (в левой колонке) -->
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <img src="images/notre-dame-1820.jpg" class="card-img-top" alt="Нотр-Дам в 1820-х годах, гравюра" onclick="openFullImage(this.src, 'Нотр-Дам в 1820-х годах, гравюра')">
+                    <div class="card-body">
+                        <span class="year-badge">1820-е</span>
+                        <p class="card-text"><strong>Собор в руинах.</strong> Власти хотят его снести. Камни разбирают на стройматериалы. Величайший памятник готики на грани уничтожения.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая колонка - только текст -->
+            <div class="col-lg-6">
+                <!-- Кликабельный заголовок -->
+                <div class="mb-2">
+                    <span class="clickable-title" onclick="toggleBlock('historicalContext', 'hintText')">
+                        Исторический контекст <span style="font-size: 0.9rem; font-weight: normal; color: #6c757d;">(нажмите, чтобы читать)</span>
+                    </span>
+                </div>
+
+                <!-- Текст, который появляется/скрывается -->
+                <div id="historicalContext" style="display: none;" class="mt-2">
+                    <div class="info-block">
+                        <p class="mb-2">К моменту написания романа, началу 1830-х годов, во Франции не было представления о ценности готического зодчества. Старинная средневековая архитектура котировалась невысоко. Многие церкви и соборы пришли в запустение. Некоторые из них снесли, во время Великой французской революции толпа изувечивала изображения монархов и тех предметов, которые считались символами королевского режима, в том числе и в этом соборе.</p>
+
+                        <p class="fw-bold mt-3 mb-1">Основные события и повреждения:</p>
+
+                        <p class="mb-1"><span class="fw-bold">Конфискация и осквернение:</span> Собор перешел в государственную собственность. Внутреннее убранство было разрушено, статуи обезглавлены (включая статуи галереи Королей, которые революционеры ошибочно приняли за французских монархов).</p>
+
+                        <p class="mb-1"><span class="fw-bold">Переименование:</span> Храм был переименован в Храм Разума (Temple de la Raison), в нем проводились революционные церемонии.</p>
+
+                        <p class="mb-1"><span class="fw-bold">Разрушение реликвий:</span> Многие церковные сокровища были переплавлены для нужд революции, колокола сняты (кроме одного).</p>
+
+                        <p class="mb-1"><span class="fw-bold">Складское помещение:</span> В конце XVIII века собор использовался как склад для хранения продовольствия и товаров.</p>
+
+                        <div class="mt-2 small text-muted">
+                            <em>Источник: исторические документы эпохи Французской революции</em>
+                        </div>
+                    </div>
+
+                    <!-- Кнопка закрыть -->
+                    <div class="mt-2 text-end">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="toggleBlock('historicalContext', 'hintText')">Скрыть</button>
+                    </div>
+                </div>
+
+                <!-- Подсказка, если текст скрыт -->
+                <div id="hintText" class="small text-muted">
+                    Нажмите на заголовок выше, чтобы узнать исторические подробности
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок 2: Роман -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="section-title">1831 год — Роман, изменивший всё</h2>
+            </div>
+            <div class="col-lg-5">
+                <div class="card">
+                    <img src="images/hugo-book.jpg" class="card-img-top" alt="Обложка книги Собор Парижской Богоматери" onclick="openFullImage(this.src, 'Обложка книги Собор Парижской Богоматери')">
+                    <div class="card-body">
+                        <span class="year-badge">1831</span>
+                        <p class="card-text"><strong>Виктор Гюго публикует роман.</strong> Весь Париж читает и плачет над судьбой Квазимодо и... над судьбой собора.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <!-- Кликабельный заголовок для влияния романа -->
+                        <div class="mb-2">
+                            <span class="clickable-title" onclick="toggleBlock('hugoInfluence', 'hintInfluence')">
+                                Как роман Гюго повлиял на судьбу собора <span style="font-size: 0.9rem; font-weight: normal; color: #6c757d;">(нажмите, чтобы читать)</span>
+                            </span>
+                        </div>
+
+                        <!-- Текст о влиянии романа -->
+                        <div id="hugoInfluence" style="display: none;" class="mt-2">
+                            <div class="info-block">
+                                <p>Роман Гюго оказал большое воздействие на архитектурную и эстетическую жизнь того времени — как во Франции, так и затем в Европе. Люди стали ценить готическое искусство, искусство Средневековья, красоту которого они раньше не замечали. Началось движение в защиту древней архитектуры, памятников культуры и истории. Были найдены необходимые деньги, и под руководством знаменитого архитектора Эжена Виолле-ле-Дюка собор восстановили, в том числе разрушенные статуи, правда, реставрация заняла почти двадцать пять лет. Именно Гюго сделал собор Парижской Богоматери визитной карточкой французской столицы.</p>
+                                <p class="mt-2">Он сделал его центром своей художественной вселенной, вокруг которой крутится действие романа. Фигура собора позволяет объединить многочисленных героев книги, поскольку Нотр-Дам находится в историческом центре Парижа, и все персонажи так или иначе стекаются к нему. В этом смысле Гюго был новатором в мировой литературе. Архитектурные сооружения не выступали в качестве героя романа, а в данном случае собор — это полноценный его герой. Не случайно в романе есть целая большая глава, посвященная истории архитектуры Парижа, уникальности этого города.</p>
+                            </div>
+                            <div class="mt-2 text-end">
+                                <button class="btn btn-sm btn-outline-secondary" onclick="toggleBlock('hugoInfluence', 'hintInfluence')">Скрыть</button>
+                            </div>
+                        </div>
+                        <div id="hintInfluence" class="small text-muted mb-3">
+                            Нажмите, чтобы узнать, как роман изменил отношение к собору
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок 3: После реставрации -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="section-title">Собор спасен: 1844–1864</h2>
+            </div>
+            <div class="col-lg-7">
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <!-- Кликабельный заголовок для реставрации Виолле-ле-Дюка -->
+                        <div class="mb-2">
+                            <span class="clickable-title" onclick="toggleBlock('violletRestoration', 'hintRestoration')">
+                                Реставрация Виолле-ле-Дюка <span style="font-size: 0.9rem; font-weight: normal; color: #6c757d;">(нажмите, чтобы читать)</span>
+                            </span>
+                        </div>
+
+                        <!-- Текст о реставрации -->
+                        <div id="violletRestoration" style="display: none;" class="mt-2">
+                            <div class="info-block">
+                                <p>В 1842 году Проспер Мериме заказал реставрацию Собора Парижской Богоматери. Средневековый собор, в котором проходили многие исторические французские события, такие как коронация императора Наполеона в 1804 году, лежал в руинах. Готический собор датируется XII веком. В 1160 году епископ Парижа Морис де Сюлли руководил строительством более крупного святилища, заменившего более старый и меньший римский собор. Для завершения строительства потребовалось несколько столетий.</p>
+                                <p class="mt-2">Власти Парижа выбрали двадцативосьмилетнего Эжена и Жан-Батиста Антуана Лассуса для восстановления собора. Два архитектора представили тщательно изученный, подробный и, прежде всего, чрезвычайно инновационный проект, завоевавший благосклонность жюри. Через несколько лет после начала работ Лассус умер, оставив Виоле-ле-Дюка единственным мастером реставрации до её завершения в 1864 году. Первоначальный утверждённый бюджет в размере 2 650 000 франков быстро испарился, и работы пришлось прекратить до тех пор, пока не будут выделены дополнительные средства.</p>
+                                <p class="mt-2">Даже сегодня реставрация является сложной задачей. Эжен и Жан столкнулись с дилеммой выбора между различными периодами строительства. Внешний вид собора XII века был сильно изменён в XIII веке, в то время как внутренняя часть была реконструирована в XVIII веке. Архитекторам предстояло принять решение о предпочтительном состоянии Собора.</p>
+                                <p class="mt-2">Несколько решений было трудно принять. Например, инновационные строительные технологии XIII века позволили строителям расширить окна, внося больше света в тёмное здание. Ключевой вопрос заключался в том, должны ли реставраторы отдать предпочтение первоначальному состоянию собора или улучшениям XIII века. Виоле-ле-Дюк и Лассус решили восстановить некоторые особенности собора XII века, такие как розовые окна. У них была та же дилемма с летающими контрфорсами XIII века, которых не существовало в первые годы строительства собора. Архитекторы решили сохранить их. Эжен и Жан в основном отдавали предпочтение районному стилю XIII века, а не оригинальному римскому стилю.</p>
+                            </div>
+                            <div class="mt-2 text-end">
+                                <button class="btn btn-sm btn-outline-secondary" onclick="toggleBlock('violletRestoration', 'hintRestoration')">Скрыть</button>
+                            </div>
+                        </div>
+                        <div id="hintRestoration" class="small text-muted mb-3">
+                            Нажмите, чтобы узнать подробности реставрации
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card">
+                    <img src="images/notre-dame-1864.jpg" class="card-img-top" alt="Нотр-Дам после реставрации XIX века" onclick="openFullImage(this.src, 'Нотр-Дам после реставрации XIX века')">
+                    <div class="card-body">
+                        <p class="card-text"><strong>1844–1864 годы.</strong> Начинается масштабная реставрация. Собор спасен. И всё потому, что кто-то взял в руки перо.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Бонус-блок: Пожар и восстановление -->
+    <div class="bonus-block">
+        <div class="container">
+            <h2 class="text-center text-white mb-5">2019–2024: Новая история</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <!-- Картинка кликабельная -->
+                        <img src="images/notre-dame-fire-2019.jpg" class="card-img-top" alt="Пожар в Нотр-Даме" onclick="openFullImage(this.src, 'Пожар в Нотр-Даме, 15 апреля 2019')">
+                        <div class="card-body">
+                            <span class="year-badge">15 апреля 2019</span>
+                            <h4>Трагедия</h4>
+                            <p>Огонь уничтожил шпиль и кровлю. Весь мир замер в ужасе, глядя на горящий собор.</p>
+
+                            <!-- Кликабельный заголовок для подробностей пожара -->
+                            <div class="mt-3">
+                                <span class="clickable-title" style="font-size: 1rem;" onclick="toggleBlock('fireDetails', 'hintFire')">
+                                    Подробности пожара <span style="font-size: 0.9rem; font-weight: normal; color: #6c757d;">(нажмите, чтобы читать)</span>
+                                </span>
+                            </div>
+
+                            <!-- Подробности пожара -->
+                            <div id="fireDetails" style="display: none;" class="mt-2">
+                                <div class="info-block" style="background-color: #f8f9fa; padding: 1rem; border-left: 4px solid #c0392b;">
+                                    <p class="mb-2">Огонь быстро охватил все деревянные конструкции: уже через несколько часов в здании обрушилась крыша, шпиль. Возможное обрушение здания не давало пожарным производить тушение с вертолета. Только через 8 часов после начала пожара, огонь удалось взять под контроль. В настоящий момент пожар полностью ликвидирован.</p>
+
+                                    <p class="fw-bold mt-3 mb-1">Какие потери понес собор?</p>
+
+                                    <p class="mb-1">Представитель собора Андре Фино рассказал французскому изданию Le Monde, что часть памятника уничтожена бесповоротно. Опорных конструкций, одна часть которых датируется XIX веком, а другая — XIII веком, больше не осталось.</p>
+
+                                    <p class="mb-1">Заместитель мэра Парижа Эммануэль Грегуар также заявил, что собор Парижской Богоматери понес колоссальные убытки от пожара, начавшегося также и внутри собора.</p>
+                                </div>
+                                <div class="mt-2 text-end">
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="toggleBlock('fireDetails', 'hintFire')">Скрыть</button>
+                                </div>
+                            </div>
+                            <div id="hintFire" class="small text-muted">
+                                Нажмите, чтобы узнать подробности пожара
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <!-- Картинка кликабельная -->
+                        <img src="images/notre-dame-2024.jpg" class="card-img-top" alt="Открытие собора после реставрации" onclick="openFullImage(this.src, 'Открытие собора после реставрации, декабрь 2024')">
+                        <div class="card-body">
+                            <span class="year-badge">Декабрь 2024</span>
+                            <h4>Возрождение</h4>
+                            <p>Собор открывается после реставрации. Благодаря пожертвованиям со всего мира (€846 млн) восстановление заняло всего 5 лет.</p>
+
+                            <!-- Добавляем кликабельный заголовок для подробностей возрождения прямо в карточку -->
+                            <div class="mt-3">
+                                <span class="clickable-title" style="font-size: 1rem;" onclick="toggleBlock('rebirthDetails', 'hintRebirth')">
+                                    Подробности возрождения <span style="font-size: 0.9rem; font-weight: normal; color: #6c757d;">(нажмите, чтобы читать)</span>
+                                </span>
+                            </div>
+
+                            <!-- Подробности возрождения (теперь внутри карточки) -->
+                            <div id="rebirthDetails" style="display: none;" class="mt-2">
+                                <div class="info-block" style="background-color: #f8f9fa; padding: 1rem; border-left: 4px solid #c0392b;">
+                                    <p class="mb-2">900 миллионов евро на реставрацию собора собрали очень быстро. Уже утром 16 апреля 2019 года о пожертвовании 100 миллионов евро заявил владелец группы Kering Франсуа Пино, в тот же день его вечный соперник глава LVMH Бернар Арно пообещал 200 миллионов евро на те же цели. Такую же сумму, 200 миллионов, пожертвовала семья владельцев L'Oréal Бетанкур-Мейер. 100 миллионов евро выделила нефтегазовая компания Total, 50 миллионов — мэрия Парижа, по 10 миллионов — префектура региона Иль-де-Франс и банк Société Générale. Помогли не только хозяева империй люкса, акулы капитализма и региональные структуры, но и простые французы своими скромными взносами. В общей сложности число меценатов достигло 340 тысяч человек, среди которых были школьники и пенсионеры, иудеи и мусульмане, да и атеисты, само собой.</p>
+
+                                    <p class="mt-2">После публикации первых фотографий отреставрированного собора появились критики его «новодельного» облика — в самом деле, никто и никогда с XIII–XIV веков не видел Нотр-Дам-де-Пари настолько белым и чистым. Но чистоту эту вполне можно считать первозданной. К слову, все экстравагантные проекты реконструкции собора, предусматривавшие, в частности, создание на крыше Нотр-Дам-де-Пари бассейна в форме креста или сооружение гигантского стеклянного шпиля наподобие купола Рейхстага, были отвергнуты очень быстро. Власти приняли решение восстановить собор, внесенный в список Всемирного наследия ЮНЕСКО, именно в том виде, в котором он находился до пожара. Хотя история Нотр-Дам-де-Пари знает достаточно примеров своеобразного к нему отношения и своеобразной реставрации.</p>
+
+                                    <p class="mt-2">Реставрация собора после страшного пожара, случившегося 15 апреля 2019 года, завершилась в срок. Она заняла пять лет. Собор вернулся: спасенный, очищенный, обновленный, восстановленный. Впрочем, все идет к тому, что будет еще один виток обновления.</p>
+                                </div>
+                                <div class="mt-2 text-end">
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="toggleBlock('rebirthDetails', 'hintRebirth')">Скрыть</button>
+                                </div>
+                            </div>
+                            <div id="hintRebirth" class="small text-muted">
+                                Нажмите, чтобы узнать подробности возрождения
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Убираем старый отдельный блок про возрождение, так как теперь он внутри карточки -->
+
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="card bg-transparent text-white border-white">
+                        <div class="card-body text-center">
+                            <p class="lead"><strong>Даже пожар 2019 года</strong> не смог его уничтожить — слишком много людей любят этот собор. Спасибо Гюго, который научил нас его ценить.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для просмотра картинок в полном размере -->
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title" id="imageModalLabel">Просмотр изображения</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img src="" id="fullSizeImage" class="img-fluid" alt="Полноразмерное изображение">
+                    <p id="imageCaption" class="mt-3 text-white-50"></p>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Финальная фраза и информация об авторе -->
+    <div class="final-quote">
+        <div class="container">
+            <p>«Литература не просто развлекает. Она спасает».</p>
+            <small class="text-white-50">Виктор Гюго и его "Собор Парижской Богоматери"</small>
+            <hr class="w-25 mx-auto my-4 bg-white opacity-25">
+            <p class="small text-white-50 mt-3">Книга, которая спасла собор. История длиной в 200 лет.</p>
+
+            <!-- Информация об авторе -->
+            <div class="student-info mx-auto mt-4" style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);">
+                <p class="mb-0" style="color: white; font-size: 1.1rem;">Кашичкина Кира, 10А класс</p>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">Индивидуальный проект на тему «Литература как инструмент социальной критики»</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключаем Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGglyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <!-- Единый скрипт с функциями -->
+    <script>
+    // Функция для открытия/закрытия блоков текста
+    function toggleBlock(contentId, hintId) {
+        var contentDiv = document.getElementById(contentId);
+        var hintDiv = document.getElementById(hintId);
+
+        if (contentDiv.style.display === 'none') {
+            contentDiv.style.display = 'block';
+            if (hintDiv) hintDiv.style.display = 'none';
+        } else {
+            contentDiv.style.display = 'none';
+            if (hintDiv) hintDiv.style.display = 'block';
+        }
+    }
+
+    // Функция для открытия картинок в полном размере
+    function openFullImage(src, caption) {
+        // Устанавливаем источник изображения и подпись
+        document.getElementById('fullSizeImage').src = src;
+        document.getElementById('imageCaption').innerText = caption || '';
+
+        // Открываем модальное окно Bootstrap
+        var myModal = new bootstrap.Modal(document.getElementById('imageModal'));
+        myModal.show();
+    }
+    </script>
+
+</body>
+</html>
